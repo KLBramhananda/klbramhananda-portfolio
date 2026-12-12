@@ -261,15 +261,11 @@ function ProjectGroupBlock({ group }: { group: ProjectGroup }) {
   );
 }
 
-/** Role details: one block per project. Tilts and glows on fine pointers. */
+/** Role details: one block per project. Tilts on fine pointers. */
 function DetailsCard({ role }: { role: ExperienceRole }) {
   const [ref, style] = usePointerTilt<HTMLDivElement>(4, { local: true });
   return (
     <motion.div ref={ref} style={style} className="glass-strong relative rounded-3xl p-6">
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-3xl bg-[radial-gradient(circle_160px_at_var(--gx,50%)_var(--gy,50%),var(--cyan-accent),transparent)] p-px opacity-[var(--glare,0)] transition-opacity duration-300 [mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] [mask-composite:exclude] [-webkit-mask-composite:xor]"
-      />
       <div>
         {role.groups.map((g) => (
           <ProjectGroupBlock key={g.project.name} group={g} />
