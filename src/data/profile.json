@@ -19,10 +19,12 @@
       "role": "Software Engineer",
       "location": "Bengaluru, India",
       "workMode": "On-site",
+      "emoji": "🚀",
       "period": "Feb 2025 – Present",
       "projects": [
         {
           "name": "10xTA",
+          "emoji": "🟢",
           "title": "AI-Powered Talent Acquisition Platform (B2B Multi-Tenant SaaS)",
           "period": "Apr 2026 – Present",
           "current": true,
@@ -61,6 +63,8 @@
         },
         {
           "name": "Fastays",
+          "displayName": "Fastays.com",
+          "emoji": "✈️",
           "title": "B2C Travel Booking Platform (Flights, Hotels, Tours, Buses)",
           "period": "Feb 2025 – Mar 2026",
           "focus": ["Java", "Spring Boot", "MongoDB", "React", "Kafka", "API Gateway", "REST APIs"],
@@ -80,10 +84,12 @@
       "company": "HG Infotech",
       "role": "Junior Software Engineer",
       "location": "Bengaluru",
+      "emoji": "🌱",
       "period": "Aug 2024 – Jan 2025",
       "projects": [
         {
           "name": "Procurement Service Platform",
+          "emoji": "📦",
           "focus": ["Java", "Spring Boot", "MongoDB", "JavaScript", "HTML/CSS", "Process Automation", "AI"],
           "readmeTags": ["Java", "Spring Boot", "MongoDB", "JavaScript", "HTML", "CSS"],
           "bullets": [
@@ -172,9 +178,27 @@
         "Node.js | TypeScript | PostgreSQL RLS | React",
         "Always learning. Always building."
       ],
+      "building": "10xTA — AI-Powered Talent Acquisition (B2B SaaS)",
+      "role": "Software Engineer + Project Lead (Product & BA)",
+      "stack": "Java · Spring Boot · Node.js · TypeScript · React",
+      "company": "HG Infotech, Bengaluru (On-site)",
       "lead": "Project Lead – Product & Business Analysis (10xTA, 10+ member team)",
+      "focus": "Full Stack · Multi-Tenant SaaS · Enterprise Applications · AI Integration",
       "speciality": "Java · Spring Boot · Node.js · TypeScript · PostgreSQL (RLS) · Kafka · React",
-      "status": "Open to Software Engineer, Java Backend, Full Stack & AI roles 🚀"
+      "status": "Open to Software Engineer, Java Backend, Full Stack & AI roles 🚀",
+      "tech": [
+        {
+          "title": "🔷 Backend & Core",
+          "items": ["Node.js", "TypeScript", "Java", "Spring Boot", "Kafka", "Python", "FastAPI", "Microservices", "API Gateway"]
+        },
+        { "title": "🤖 AI", "items": ["LLM Integration", "Spring AI", "RAG", "AI Chatbot", "Ollama"] },
+        { "title": "🔶 Frontend", "items": ["React", "JavaScript", "HTML5", "CSS3", "Tailwind"] },
+        {
+          "title": "🗄️ Data, Cloud & Enterprise",
+          "items": ["PostgreSQL", "MongoDB", "MySQL", "AWS", "SAP BTP", "SAP HANA Cloud", "ERPNext"]
+        },
+        { "title": "⚙️ Tools & Practices", "items": ["Git", "GitHub", "CI/CD", "Jira", "Postman", "Linux", "Agile"] }
+      ]
     },
     "projectCards": [
       {

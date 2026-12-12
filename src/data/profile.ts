@@ -6,7 +6,12 @@
 import data from "./profile.json";
 
 export type ExperienceProjectData = {
+  /** Also the key that links an Experience chip to its Projects card. */
   name: string;
+  /** README only: a longer name, e.g. "Fastays.com". */
+  displayName?: string;
+  /** README only. */
+  emoji?: string;
   /** Full project title, shown under the project chip. */
   title?: string;
   period?: string;
@@ -25,6 +30,8 @@ export type ExperienceData = {
   role: string;
   location?: string;
   workMode?: string;
+  /** README only. */
+  emoji?: string;
   period: string;
   /** Newest first. */
   projects: ExperienceProjectData[];
@@ -80,12 +87,19 @@ export type Profile = {
     status: string;
     openTo: string;
     meta: { title: string; description: string };
+    /** GitHub profile README only (read by its generator script). */
     readme: {
       bannerDesc: string;
       typingLines: string[];
+      building: string;
+      role: string;
+      stack: string;
+      company: string;
       lead: string;
+      focus: string;
       speciality: string;
       status: string;
+      tech: { title: string; items: string[] }[];
     };
     projectCards: ProjectCardData[];
   };
