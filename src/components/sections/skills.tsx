@@ -54,7 +54,6 @@ const capabilities = [
       "Vector Search",
       "LLM Integration",
       "AI Chatbot",
-      "Azure OpenAI",
     ],
   },
   {
@@ -67,7 +66,6 @@ const capabilities = [
       "Frappe",
       "SAP BTP",
       "SAP HANA Cloud",
-      "SAP SuccessFactors",
       "Enterprise Integration",
     ],
   },

@@ -15,6 +15,7 @@ import { ProjectStack } from "./ProjectStack";
 import { BrowserFrame } from "./BrowserFrame";
 import { CaseStudySteps } from "./CaseStudySteps";
 import { Diagram, diagrams } from "./diagram";
+import { profile } from "@/data/profile";
 
 type Project = {
   name: string;
@@ -57,131 +58,35 @@ const TENXTA_DIAGRAM: DiagramData = {
     "Jobs · Candidates · Applications · Interviews · Scheduling",
     "PostgreSQL (RLS · tenant-aware)",
   ],
-  aside: { label: "AI Interview Scheduler", note: "AI · human-led · hybrid" },
+  // A feature of the product, not one of this portfolio owner's own builds.
+  aside: { label: "AI Interview Scheduling", note: "Product feature" },
 };
 
-// eslint-disable-next-line react-refresh/only-export-components -- data read by Skills (skill-usage)
-export const projects: Project[] = [
-  {
-    name: "10xTA",
-    tagline: "Talent Acquisition · B2B Multi-Tenant SaaS",
-    role: "Recruiter module lead · Backend engineer",
-    status: "Currently Working On",
-    progress: true,
+/** What each card shows besides its text: image, alt, diagram. Text comes from profile.json. */
+const visuals: Record<
+  string,
+  Pick<Project, "image" | "imageWidth" | "imageHeight" | "alt" | "architecture" | "diagram">
+> = {
+  "10xTA": {
     image: tenxta,
     imageWidth: 1852,
     imageHeight: 847,
     alt: "10xTA talent acquisition platform screenshot",
-    description:
-      "AI-powered talent acquisition platform — recruiter workflows, AI-driven interview scheduling, and secure multi-tenant data isolation.",
-    tech: [
-      "Node.js",
-      "TypeScript",
-      "PostgreSQL",
-      "Microservices",
-      "API Gateway",
-      "RBAC",
-      "SAP HANA Cloud",
-    ],
-    challenge:
-      "Recruiters, hiring managers, and admins across multiple client companies need one platform — with strict client data isolation and flexible AI, human-led, and hybrid interviews.",
-    solution:
-      "Node.js + TypeScript microservices behind an API Gateway, PostgreSQL Row-Level Security with tenant-aware authorization, and an AI-powered interview scheduling system with RBAC.",
-    outcome:
-      "Leading the Recruiter module — 400+ product features analysed against Figma, codebase, APIs, and Jira to drive the roadmap.",
-    metric: "400+ features analysed · Multi-tenant RLS",
     diagram: TENXTA_DIAGRAM,
   },
-  {
-    name: "Fastays",
-    tagline: "Travel Booking Platform",
-    role: "Backend & frontend engineer",
-    status: "Completed",
-    image: fastays,
-    imageWidth: 1440,
-    imageHeight: 592,
-    description:
-      "B2C travel booking platform for flights, hotels, tours, and buses — real-time availability, booking, and payments.",
-    tech: ["Java", "Spring Boot", "MongoDB", "Kafka", "React", "API Gateway"],
-    challenge:
-      "Real-time availability and bookings across flights, hotels, tours, and buses from multiple third-party providers.",
-    solution:
-      "Spring Boot microservices behind an API Gateway, Kafka event-driven communication, and low-latency REST APIs for booking and payments.",
-    outcome:
-      "A scalable, fault-tolerant booking backend plus 5+ responsive React frontend modules.",
-    metric: "Event-driven · 5+ frontend modules",
-    architecture: "Microservices Architecture",
-  },
-  {
-    name: "Procurement Service Platform",
-    tagline: "Reusable procurement microservices",
-    role: "Junior software engineer",
-    status: "Completed",
-    image: psp,
-    imageWidth: 1440,
-    imageHeight: 616,
-    description:
-      "A shared procurement toolkit - supplier, catalog, RFQ, contract, and approval services - reused across enterprise client engagements.",
-    tech: ["Java", "Spring Boot", "MongoDB", "JavaScript", "HTML", "CSS"],
-    challenge:
-      "Procurement workflows across Sales, HR, and Finance relied on manual coordination.",
-    solution:
-      "Full-stack internal modules on Java, Spring Boot, and MongoDB to streamline procurement workflows, plus AI-assisted candidate matching features.",
-    outcome:
-      "Reduced manual coordination efforts by 35% through process automation.",
-    metric: "35% less manual coordination",
-    // No diagram in the Architecture section matches this project.
-  },
-  {
-    name: "S2P Matrix",
-    tagline: "Enterprise Procurement Platform",
-    role: "Full stack & platform engineer",
-    status: "Completed",
-    image: s2p,
-    imageWidth: 1440,
-    imageHeight: 634,
-    description:
-      "Source-to-Pay platform unifying supplier discovery, RFQ automation, contract management, and payment reconciliation for enterprise buyers.",
-    tech: [
-      "Python",
-      "FastAPI",
-      "React",
-      "SAP BTP",
-      "SAP HANA",
-      "AI/LLM",
-      "PostgreSQL",
-    ],
-    challenge:
-      "Enterprises ran procurement across scattered spreadsheets, SAP modules, and email - no unified view, slow RFQ cycles, weak supplier scoring.",
-    solution:
-      "Built a multi-tenant FastAPI backend with a React operator console, SAP BTP integration for SAP HANA master data, and LLM-assisted supplier matching and RFQ scoring.",
-    outcome:
-      "Cut RFQ turnaround from days to hours and gave buyers a single source of truth across procurement.",
-    // From the outcome: "Cut RFQ turnaround from days to hours"
-    metric: "Days → Hours",
-    architecture: "Procurement Lifecycle",
-  },
-  {
-    name: "KeeMeds",
-    tagline: "Healthcare Commerce · ERPNext",
-    role: "ERPNext developer & implementation lead",
-    progress: true,
-    image: keemeds,
-    imageWidth: 1440,
-    imageHeight: 619,
-    description:
-      "End-to-end ERPNext + Frappe implementation for a healthcare commerce platform - catalog, orders, compliance, and fulfillment.",
-    tech: ["ERPNext", "Frappe", "Python", "MariaDB", "Docker"],
-    challenge:
-      "Healthcare commerce needs strict compliance, controlled catalogs, and reliable fulfillment - off-the-shelf ERP alone won't cover it.",
-    solution:
-      "Modeling domain-specific inventory and compliance workflows on ERPNext and shipping custom Frappe apps for supplier onboarding and payments.",
-    outcome:
-      "Laying the ERP backbone for a compliant, scalable healthcare commerce launch.",
-    // No numeric outcome yet, so no headline metric.
-    architecture: "ERP System Flow",
-  },
-];
+  Fastays: { image: fastays, imageWidth: 1440, imageHeight: 592, architecture: "Microservices Architecture" },
+  // No diagram in the Architecture section matches this project.
+  "Procurement Service Platform": { image: psp, imageWidth: 1440, imageHeight: 616 },
+  "S2P Matrix": { image: s2p, imageWidth: 1440, imageHeight: 634, architecture: "Procurement Lifecycle" },
+  KeeMeds: { image: keemeds, imageWidth: 1440, imageHeight: 619, architecture: "ERP System Flow" },
+};
+
+// Cards (and their order) come from profile.json; a card with no visuals entry is skipped.
+// eslint-disable-next-line react-refresh/only-export-components -- data read by Skills (skill-usage)
+export const projects: Project[] = profile.site.projectCards.flatMap((card) => {
+  const v = visuals[card.name];
+  return v ? [{ ...card, ...v }] : [];
+});
 
 export function Projects() {
   return (
@@ -195,8 +100,8 @@ export function Projects() {
             </h2>
           </div>
           <p className="max-w-md text-muted-foreground">
-            A selection of the platforms I've architected, built, and shipped -
-            spanning procurement, travel, and healthcare.
+            Platforms I've built at work - talent acquisition, travel, and
+            procurement - plus a personal and a learning project.
           </p>
         </Reveal>
 

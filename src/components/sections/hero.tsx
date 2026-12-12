@@ -10,10 +10,12 @@ import { usePointerTilt } from "../effects/use-pointer-tilt";
 import { HeroSpotlight, MagneticWrap, StatStrip } from "../effects/hero-interactions";
 import { HeroCore, type CoreHandle } from "../effects/HeroCore";
 import type { CoreWorld } from "../effects/core-scene";
+import { profile } from "@/data/profile";
 
 const stats = [
   { value: "2+", label: "Years Experience" },
-  { value: "4", label: "Enterprise Projects" },
+  // Projects in work experience only (personal and learning projects are not counted).
+  { value: String(profile.experience.reduce((n, r) => n + r.projects.length, 0)), label: "Enterprise Projects" },
   { value: "10+", label: "Technologies" },
 ];
 
@@ -144,9 +146,7 @@ export function Hero() {
 
           <div className="animate-fade-up">
             <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-lg lg:mx-0 [@media(max-height:760px)]:mt-3 [@media(max-height:760px)]:text-sm">
-              Building scalable enterprise software across full-stack
-              applications, ERPNext, AI-powered systems, and SAP BTP
-              integrations.
+              {profile.site.tagline}
             </p>
 
             {/* Lab entry portals — side-by-side on desktop, stacked on

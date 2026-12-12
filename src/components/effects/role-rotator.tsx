@@ -1,15 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
+import { profile } from "@/data/profile";
 
-const ROLES = [
-  "Software Engineer",
-  "Full Stack Engineering",
-  "AI Integrations",
-  "ERPNext · SAP BTP",
-] as const;
+// Roles and the static line come from profile.json.
+const ROLES = profile.site.roles;
 
-const STATIC_LINE = "Software Engineer · Full Stack · AI · ERPNext · SAP BTP";
-const SR_LINE = "Software Engineer — Full Stack, AI, ERPNext, SAP BTP";
+const STATIC_LINE = profile.site.roleLine;
+const SR_LINE = profile.site.roleLine;
 const LONGEST = ROLES.reduce((a, b) => (b.length > a.length ? b : a));
 const HOLD_MS = 2600;
 const TURN_MS = 500;

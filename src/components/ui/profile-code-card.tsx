@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { profile } from "@/data/profile";
 
 type Kind = "kw" | "id" | "key" | "str" | "punct";
 type Token = readonly [string, Kind];
@@ -17,29 +18,24 @@ const TOKENS: Token[] = [
   ["= {\n", "punct"],
   ["  role", "key"],
   [": ", "punct"],
-  ['"Software Engineer"', "str"],
+  [`"${profile.experience[0].role}"`, "str"],
   [",\n  ", "punct"],
   ["company", "key"],
   [": ", "punct"],
-  ['"HG Infotech"', "str"],
+  [`"${profile.experience[0].company}"`, "str"],
   [",\n  ", "punct"],
   ["location", "key"],
   [": ", "punct"],
-  ['"Bengaluru, India"', "str"],
+  [`"${profile.contact.location}"`, "str"],
   [",\n  ", "punct"],
   ["focus", "key"],
   [": [", "punct"],
-  ['"Full Stack"', "str"],
-  [", ", "punct"],
-  ['"AI"', "str"],
-  [", ", "punct"],
-  ['"ERPNext"', "str"],
-  [", ", "punct"],
-  ['"SAP BTP"', "str"],
+  // The focus list from profile.json: "a", "b", …
+  ...profile.site.focus.flatMap((f, i): Token[] => (i === 0 ? [[`"${f}"`, "str"]] : [[", ", "punct"], [`"${f}"`, "str"]])),
   ["],\n  ", "punct"],
   ["status", "key"],
   [": ", "punct"],
-  ['"open to opportunities"', "str"],
+  [`"${profile.site.status}"`, "str"],
   [",\n};", "punct"],
 ];
 

@@ -8,8 +8,8 @@ import { projectCardId } from "@/lib/sections";
  *
  * A skill is "used in" a project when its tech chips or card text mention it,
  * or when the Experience sub-group for that project does. Text that belongs
- * to a role but to no project card (the "Other work" group) counts for the
- * role. Nothing is invented: a skill with no match gets no rows.
+ * to a role but to no project card counts for the role. Nothing is invented:
+ * a skill with no match gets no rows.
  */
 export type UsageRow = {
   kind: "project" | "role";
@@ -75,7 +75,6 @@ function buildSources(): Source[] {
       if (project) project.text += " | " + text;
       else roleParts.push(text);
     }
-    if (r.other) roleParts.push([...r.other.focus, ...r.other.bullets].join(" | ").toLowerCase());
     if (roleParts.length) {
       roles.push({
         row: { kind: "role", name: r.role, context: `${r.company} · ${r.period}`, target: String(i) },

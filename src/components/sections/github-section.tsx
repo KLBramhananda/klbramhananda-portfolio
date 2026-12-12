@@ -3,6 +3,7 @@ import { Award } from "lucide-react";
 import { Reveal } from "../effects/hero-interactions";
 import { motion } from "framer-motion";
 import snapshot from "@/data/github-snapshot.json";
+import { profile } from "@/data/profile";
 import { ContributionSkyline } from "./ContributionSkyline";
 import { RepoCard, type FeaturedRepo, type SnapshotRepo } from "./RepoCard";
 
@@ -55,12 +56,22 @@ const updated = snapshot.generatedAt
   ? new Date(snapshot.generatedAt).toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" })
   : null;
 
-const certs = [
-  { name: "AWS Certified", org: "Cloud Practitioner", year: "2024", accent: "from-orange-400 to-amber-500" },
-  { name: "Java Certified", org: "Oracle", year: "2023", accent: "from-red-400 to-orange-500" },
-  { name: "Full Stack Development", org: "Coursework", year: "2023", accent: "from-cyan-400 to-blue-500" },
-  { name: "ERPNext Certification", org: "Frappe · Upcoming", year: "2026", accent: "from-emerald-400 to-teal-500", upcoming: true },
+// The existing card accents, reused in turn.
+const CERT_ACCENTS = [
+  "from-orange-400 to-amber-500",
+  "from-red-400 to-orange-500",
+  "from-cyan-400 to-blue-500",
+  "from-emerald-400 to-teal-500",
 ];
+
+// Exactly the résumé's certifications (profile.json).
+const certs: { name: string; org: string; year: string; accent: string; upcoming?: boolean }[] =
+  profile.certifications.map((c, i) => ({
+    name: c.name,
+    org: c.issuer,
+    year: c.year,
+    accent: CERT_ACCENTS[i % CERT_ACCENTS.length],
+  }));
 
 export function GithubSection() {
   return (
@@ -153,7 +164,7 @@ export function GithubSection() {
           <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {certs.map((c) => (
               <div
-                key={c.name}
+                key={`${c.org} ${c.name}`}
                 className="relative glass-strong rounded-2xl p-6 overflow-hidden"
               >
                 <div

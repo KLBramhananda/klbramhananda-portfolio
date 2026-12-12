@@ -5,6 +5,7 @@ import { HangingBadge } from "../ui/HangingBadge";
 import { ScrollLitText } from "../ui/ScrollLitText";
 import { Reveal } from "../effects/hero-interactions";
 import { onScrollFrame } from "../layout/use-nav-scroll";
+import { profile } from "@/data/profile";
 import {
   Boxes,
   Bot,
@@ -52,8 +53,8 @@ const focusAreas = [
   },
 ];
 
-const SUMMARY =
-  "Full Stack Software Engineer focused on building scalable enterprise applications across frontend, backend, AI integrations, ERPNext, and SAP BTP. I work end-to-end across application development, APIs, integrations, business workflows, and production systems.";
+// The résumé summary, in the first person (profile.json).
+const SUMMARY = profile.summaryFirstPerson;
 
 const APPROACH_LEAD =
   "End-to-end development with emphasis on scalable architecture, clean integrations, reliable business workflows and production-ready software.";

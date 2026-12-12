@@ -4,19 +4,31 @@ import { SectionEyebrow } from "../sections/about";
 import bkLogo from "@/assets/branding/bk-logo.jpeg";
 import { Reveal } from "../effects/hero-interactions";
 import { navHeight } from "@/lib/sections";
+import { profile } from "@/data/profile";
 import { Mail, Phone, ArrowUp } from "lucide-react";
 import { EndpointCard } from "./EndpointCard";
 import { MonitorPanel } from "./MonitorPanel";
 import { BbotChat } from "./BbotChat";
 import { ClassicForm, Honeypot, RequestPane, useContactSession } from "./RequestBuilder";
 
-// Shared with the terminal command bar so contact details live in one place.
+const contact = profile.contact;
+/** "https://www.linkedin.com/in/x/" -> "in/x" */
+function linkedinHandle(url: string) {
+  return url.replace(/^https?:\/\/(www\.)?linkedin\.com\//, "").replace(/\/+$/, "");
+}
+/** "https://github.com/x" -> "@x" */
+function githubHandle(url: string) {
+  return "@" + url.replace(/^https?:\/\/(www\.)?github\.com\//, "").replace(/\/+$/, "");
+}
+
+// Shared with the terminal command bar so contact details live in one place
+// (values from profile.json).
 // eslint-disable-next-line react-refresh/only-export-components
 export const channels = [
-  { icon: Mail, label: "Email", value: "bramhanandakl2030@gmail.com", href: "mailto:bramhanandakl2030@gmail.com", external: false },
-  { icon: Phone, label: "Phone", value: "+91 7676068819", href: "tel:+917676088819", external: false },
-  { icon: LinkedinIcon, label: "LinkedIn", value: "in/bramhanandakl", href: "https://www.linkedin.com/in/bramhanandakl/", external: true },
-  { icon: GithubIcon, label: "GitHub", value: "@KLBramhananda", href: "https://github.com/KLBramhananda", external: true },
+  { icon: Mail, label: "Email", value: contact.email, href: `mailto:${contact.email}`, external: false },
+  { icon: Phone, label: "Phone", value: contact.phone, href: `tel:${contact.phone.replace(/\s+/g, "")}`, external: false },
+  { icon: LinkedinIcon, label: "LinkedIn", value: linkedinHandle(contact.linkedin), href: contact.linkedin, external: true },
+  { icon: GithubIcon, label: "GitHub", value: githubHandle(contact.github), href: contact.github, external: true },
 ];
 
 function GithubIcon({ className }: { className?: string }) {
@@ -223,8 +235,8 @@ export function Contact() {
                   Let's build something enterprise-grade.
                 </h2>
                 <p className="mt-4 text-muted-foreground">
-                  Open to full-stack, ERPNext, SAP BTP, and AI opportunities. Have a
-                  question, idea, or opportunity? Let's talk.
+                  {profile.site.openTo}. Have a question, idea, or opportunity?
+                  Let's talk.
                 </p>
               </div>
 
@@ -327,7 +339,7 @@ export function Footer() {
               <div>
                 <div className="font-semibold">Bramhananda K L</div>
                 <div className="text-xs text-muted-foreground">
-                  Software Engineer · Full Stack · AI · ERPNext · SAP BTP
+                  {profile.site.roleLine}
                 </div>
               </div>
             </div>
@@ -367,7 +379,7 @@ export function Footer() {
           >
             <div className="flex items-center gap-3">
               <a
-                href="https://github.com/KLBramhananda"
+                href={contact.github}
                 aria-label="GitHub profile"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -376,7 +388,7 @@ export function Footer() {
                 <GithubIcon className="h-4 w-4 text-muted-foreground transition-colors duration-200 group-hover:text-cyan-accent" />
               </a>
               <a
-                href="https://www.linkedin.com/in/bramhanandakl/"
+                href={contact.linkedin}
                 aria-label="LinkedIn profile"
                 target="_blank"
                 rel="noopener noreferrer"

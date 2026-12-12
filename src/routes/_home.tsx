@@ -17,27 +17,17 @@ import {
   spyState,
   unlockSpy,
 } from "@/lib/sections";
+import { profile } from "@/data/profile";
 
 export const Route = createFileRoute("/_home")({
   head: () => ({
     meta: [
-      {
-        title: "Bramhananda K L — Software Engineer · Full Stack · ERPNext · SAP BTP · AI",
-      },
-      {
-        name: "description",
-        content:
-          "Portfolio of Bramhananda K L — Full Stack Engineer building scalable enterprise software, ERPNext solutions, AI-powered procurement platforms, and SAP BTP integrations.",
-      },
-      {
-        property: "og:title",
-        content: "Bramhananda K L — Full Stack Enterprise Software Engineer",
-      },
-      {
-        property: "og:description",
-        content:
-          "Full stack, AI, ERPNext, and SAP BTP — enterprise software that ships.",
-      },
+      { title: profile.site.meta.title },
+      { name: "description", content: profile.site.meta.description },
+      { property: "og:title", content: profile.site.meta.title },
+      { property: "og:description", content: profile.site.meta.description },
+      { name: "twitter:title", content: profile.site.meta.title },
+      { name: "twitter:description", content: profile.site.meta.description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
