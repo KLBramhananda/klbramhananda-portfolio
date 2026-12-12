@@ -76,6 +76,8 @@ export type Profile = {
     bullets: string[];
   }[];
   learningProjects: { name: string; title: string; kind: string; description: string; note: string }[];
+  /** Self-driven learning only: no professional or client experience is claimed. */
+  learning: string[];
   skills: { group: string; items: string[] }[];
   certifications: { name: string; issuer: string; year: string }[];
   education: { degree: string; field: string; institution: string; score: string; period: string }[];

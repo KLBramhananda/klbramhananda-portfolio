@@ -38,13 +38,13 @@ const focusAreas = [
   },
   {
     icon: Server,
-    label: "ERPNext / Frappe",
-    desc: "ERPNext, enterprise business workflows",
+    label: "ERPNext / Frappe (Exploring)",
+    desc: "Personal practice project on ERPNext business workflows",
   },
   {
     icon: Cloud,
-    label: "SAP BTP",
-    desc: "SAP Build Apps, HANA Cloud, BAS, Intigration Suite, Joule",
+    label: "SAP BTP (Currently Learning)",
+    desc: "Self-driven learning in SAP BTP and SAP CAP — building small practice projects alongside my full-stack work.",
   },
   {
     icon: Webhook,

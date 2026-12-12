@@ -75,9 +75,9 @@ const skillsList: SkillDef[] = [
     description:
       "A full-stack web application framework used to build business applications and ERP systems.",
     myWork:
-      "Backend development, APIs, DocTypes, workflows and enterprise application functionality.",
+      "Learning how Frappe apps, DocTypes and workflows are built, through a personal practice project.",
     related: ["Python", "ERPNext", "REST APIs"],
-    status: "CORE",
+    status: "EXPLORING",
   },
   {
     key: "ERPNext",
@@ -87,9 +87,9 @@ const skillsList: SkillDef[] = [
     description:
       "An open-source ERP platform for managing business processes and enterprise operations.",
     myWork:
-      "ERP workflows, business processes, custom functionality, integrations and enterprise application development.",
+      "Self-driven learning: exploring ERPNext business workflows through a personal healthcare-commerce practice project.",
     related: ["Frappe", "Python", "REST APIs"],
-    status: "CORE",
+    status: "EXPLORING",
   },
   {
     key: "SAP BTP",
@@ -99,9 +99,9 @@ const skillsList: SkillDef[] = [
     description:
       "SAP's cloud platform for building, integrating and extending enterprise applications.",
     myWork:
-      "Enterprise application development, cloud capabilities and integration-related work based on SAP BTP experience.",
+      "Self-driven learning in SAP BTP and SAP CAP, building small practice projects alongside my full-stack work.",
     related: ["SAP", "Cloud", "Integration"],
-    status: "EXPERIENCE",
+    status: "EXPLORING",
   },
   {
     key: "Docker",

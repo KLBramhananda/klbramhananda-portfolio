@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, type ChangeEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { SectionEyebrow } from "./about";
+import { profile } from "@/data/profile";
 import { Reveal } from "../effects/hero-interactions";
 import { usePauseAnimations } from "../effects/use-pause-animations";
 import { Keycap } from "./Keycap";
@@ -45,13 +46,11 @@ const capabilities = [
     icon: Bot,
     title: "AI & Automation",
     blurb:
-      "AI-powered workflows, retrieval systems, and agent-based integrations for enterprise applications.",
+      "AI-powered application features, LLM integrations and retrieval workflows (RAG).",
     items: [
       "AI / LLM",
-      "AI Agents",
       "MCP",
       "RAG Workflows",
-      "Vector Search",
       "LLM Integration",
       "AI Chatbot",
     ],
@@ -281,6 +280,28 @@ export function Skills() {
               </article>
             );
           })}
+        </Reveal>
+
+        {/* Currently Learning / Exploring: learning only, no professional claim */}
+        <Reveal className="mt-5">
+          <section aria-labelledby="learning-heading" className="glass rounded-2xl p-6">
+            <h3 id="learning-heading" className="text-lg font-semibold">
+              Currently Learning / Exploring
+            </h3>
+            <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
+              Self-driven learning through practice projects, not professional or client experience.
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {profile.learning.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-lg border border-cyan-accent/30 bg-cyan-accent/10 px-3 py-1.5 text-sm font-medium text-foreground"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
         </Reveal>
       </div>
 

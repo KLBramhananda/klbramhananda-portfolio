@@ -12,7 +12,7 @@ const repos: FeaturedRepo[] = [
     repo: "erpnext-procurement",
     title: "ERPNext Procurement",
     description:
-      "ERPNext + Frappe procurement implementation for enterprise purchasing workflows and business operations.",
+      "Personal practice project exploring ERPNext + Frappe for procurement and purchasing workflows.",
     tech: ["Python", "ERPNext", "Frappe"],
     context: "KeeMeds / Healthcare Commerce",
     ownership: "personal",
